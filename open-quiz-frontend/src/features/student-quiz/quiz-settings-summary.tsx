@@ -122,8 +122,8 @@ function SettingRow({
     children: ReactNode
 }) {
     return (
-        <div className="grid grid-cols-[auto_1fr_auto] items-start gap-x-3 py-2.5 first:pt-0 last:pb-0">
-            <Icon aria-hidden className="mt-0.5 size-5 shrink-0 text-primary" />
+        <div className="grid grid-cols-[auto_1fr_auto] items-center gap-x-3 py-2.5 first:pt-0 last:pb-0">
+            <Icon aria-hidden className="size-5 shrink-0 text-primary" />
             <dt className="min-w-0 text-sm text-muted-foreground">{label}</dt>
             <dd className="text-end">{children}</dd>
             {detail && (
