@@ -56,7 +56,7 @@ jobs:
     services:
       postgres:
         # The image docker-compose.yml deploys; the next step checks it.
-        image: postgres:17.11-alpine3.24@sha256:266d3c257594e195b309ae9d1805e54c788f1d7b375f56bf6c367aac6c917e7b
+        image: postgres:17.12-alpine3.24@sha256:f9cf3e1f0066f0eb0c48707d864f0ac5941e9ff454a072077d97a4d278d07d73
         env:
           POSTGRES_DB: open_quiz_test
           POSTGRES_USER: open_quiz_test
@@ -180,10 +180,16 @@ jobs:
             echo "::error::README.md and README.en.md have different sections"
             exit 1
           fi
+      - name: Date the Debian security updates
+        id: security-updates
+        run: echo "date=$(date -u +%F)" >> "$GITHUB_OUTPUT"
       - name: Build backend with provenance and SBOM
         uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.0.0
         with:
           context: open-quiz-backend
+          # Without it, the apt-get upgrade layer comes from the cache for as
+          # long as the base image is unchanged, and misses newer fixes.
+          build-args: SECURITY_UPDATES=${{ steps.security-updates.outputs.date }}
           # An explicit output, attestations included, instead of leaving
           # the result only in the build cache.
           outputs: type=oci,dest=${{ runner.temp }}/open-quiz-backend.tar

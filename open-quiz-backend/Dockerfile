@@ -1,6 +1,6 @@
 # Base images are pinned by version and digest so a rebuild is reproducible;
 # Dependabot proposes the updates (.github/dependabot.yml).
-FROM ghcr.io/astral-sh/uv:0.13.9@sha256:d3b601f0c7b118bc1753febf7c41cc80981df678445e0254284eecf84db79a7d AS uv
+FROM ghcr.io/astral-sh/uv:0.13.10@sha256:a3ea1357342c1a4bf9a0c53a3deb1b55379aefa037338d8113d5771efa01774f AS uv
 
 # The dependencies are installed in a build stage: uv, a package manager, has
 # no place in the image that runs in production.
@@ -25,6 +25,9 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 # urllib3, msgpack and setuptools it vendors, are never used at runtime.
 # Debian security updates published since the base image was built (zlib
 # had two HIGH fixes the image scan reported); then no package lists left.
+# A new SECURITY_UPDATES value reruns this step instead of reusing a cached
+# layer: CI passes the date, so its scan sees the current updates.
+ARG SECURITY_UPDATES
 RUN apt-get update \
     && apt-get upgrade --yes --no-install-recommends \
     && rm -rf /var/lib/apt/lists/* \
