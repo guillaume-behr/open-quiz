@@ -176,7 +176,7 @@
     "join-quiz-button": "参加测验",
     "joining-quiz": "连接...",
     "join-quiz-error": "未知代码，测验已开始或无法连接。",
-    "student-waiting-for-start": "您已连接。等待老师开始测验。",
+    "student-waiting-for-start": "老师即将开始测验。",
     "quiz-settings-summary-title": "测验设置",
     "quiz-settings-questions": "题目",
     "quiz-settings-duration": "时长",

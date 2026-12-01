@@ -212,14 +212,15 @@ function QuizStatus({
 
     if (session.status === "waiting") {
         return (
-            <div className="flex flex-col gap-6">
-                <div className="text-center">
-                    <LoaderCircle className="mx-auto size-10 animate-spin text-primary motion-reduce:animate-none" />
-                    <p className="mt-3 font-semibold">
-                        {t("student-waiting-for-start")}
-                    </p>
-                </div>
+            <div className="flex flex-col gap-4">
                 <QuizSettingsSummary session={session} />
+                <p className="flex items-center justify-center gap-2 text-center text-sm text-muted-foreground">
+                    {t("student-waiting-for-start")}
+                    <LoaderCircle
+                        aria-hidden
+                        className="size-[1em] shrink-0 animate-spin text-primary motion-reduce:animate-none"
+                    />
+                </p>
             </div>
         )
     }

@@ -176,7 +176,7 @@
     "join-quiz-button": "Rejoindre le quiz",
     "joining-quiz": "Connexion…",
     "join-quiz-error": "Code inconnu, quiz déjà démarré ou connexion impossible.",
-    "student-waiting-for-start": "Vous êtes connecté. Attendez que l’enseignant démarre le quiz.",
+    "student-waiting-for-start": "Le professeur va bientôt lancer le quiz.",
     "quiz-settings-summary-title": "Paramètres du quiz",
     "quiz-settings-questions": "Nombre de questions",
     "quiz-settings-duration": "Durée",

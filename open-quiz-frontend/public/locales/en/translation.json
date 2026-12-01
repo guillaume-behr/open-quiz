@@ -176,7 +176,7 @@
     "join-quiz-button": "Join the quiz",
     "joining-quiz": "Joining…",
     "join-quiz-error": "Unknown code, quiz already started, or unable to connect.",
-    "student-waiting-for-start": "You are connected. Wait for the teacher to start the quiz.",
+    "student-waiting-for-start": "Your teacher will start the quiz shortly.",
     "quiz-settings-summary-title": "Quiz settings",
     "quiz-settings-questions": "Questions",
     "quiz-settings-duration": "Duration",

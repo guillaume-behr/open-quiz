@@ -176,7 +176,7 @@
     "join-quiz-button": "Únase al cuestionario",
     "joining-quiz": "Conexión…",
     "join-quiz-error": "Código desconocido, cuestionario ya iniciado o conexión imposible.",
-    "student-waiting-for-start": "Estás conectado. Espere a que el profesor comience la prueba.",
+    "student-waiting-for-start": "El profesor iniciará el cuestionario en breve.",
     "quiz-settings-summary-title": "Ajustes del cuestionario",
     "quiz-settings-questions": "Preguntas",
     "quiz-settings-duration": "Duración",
