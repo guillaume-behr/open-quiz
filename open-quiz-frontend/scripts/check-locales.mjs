@@ -34,6 +34,7 @@ const identicalTranslationAllowlist = new Set([
     "question-count_other",
     "question-number",
     "question-wording",
+    "quiz-settings-no",
     "reported-page",
     "result-participants",
     "student-question-points_one",

@@ -150,7 +150,7 @@ describe("StudentQuizView", () => {
         expect(summary).toHaveTextContent("15")
         expect(summary).toHaveTextContent("quiz-settings-allowed")
         expect(summary).toHaveTextContent("quiz-settings-not-allowed")
-        expect(summary).toHaveTextContent("quiz-settings-negative-points-on")
+        expect(summary).toHaveTextContent("quiz-settings-yes")
     })
 
     it("shows no settings once the quiz has started", () => {

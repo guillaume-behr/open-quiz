@@ -99,8 +99,8 @@ export function QuizSettingsSummary({
                     <span className="font-semibold">
                         {t(
                             settings.allow_negative_points
-                                ? "quiz-settings-negative-points-on"
-                                : "quiz-settings-negative-points-off"
+                                ? "quiz-settings-yes"
+                                : "quiz-settings-no"
                         )}
                     </span>
                 </SettingRow>
