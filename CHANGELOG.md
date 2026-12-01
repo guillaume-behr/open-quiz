@@ -60,6 +60,16 @@ any update; since 1.0.0, `update.sh` backs up the database itself (before
 
 ### Changed
 
+- A wrong choice no longer zeroes a multiple-choice question. Each incorrect
+  choice without a negative value of its own takes away its share of the
+  question: the share of incorrect choices selected is subtracted from the
+  share of the key earned, never below zero. With four correct and two
+  incorrect choices, three correct and one incorrect earn a quarter of the
+  points; selecting every choice still earns nothing. In a quiz with
+  negative points, a distractor given a negative value is still charged as
+  written, now on top of that share. Finished sessions whose grades are not
+  published are rescored at the next edit of their question only; published
+  grades never change.
 - The full-screen screen shown to a student joining a quiz no longer links
   to the personal data page; it still names the events reported to the
   teacher.
