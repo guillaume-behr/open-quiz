@@ -60,6 +60,9 @@ any update; since 1.0.0, `update.sh` backs up the database itself (before
 
 ### Changed
 
+- In the correction, on the student’s results page and in the teacher’s
+  view of a student’s answers, each answer and each expected answer is a
+  bullet of its own instead of a comma-separated line.
 - The full-screen screen shown to a student joining a quiz no longer links
   to the personal data page; it still names the events reported to the
   teacher.
