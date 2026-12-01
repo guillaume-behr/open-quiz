@@ -25,6 +25,9 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 # urllib3, msgpack and setuptools it vendors, are never used at runtime.
 # Debian security updates published since the base image was built (zlib
 # had two HIGH fixes the image scan reported); then no package lists left.
+# A new SECURITY_UPDATES value reruns this step instead of reusing a cached
+# layer: CI passes the date, so its scan sees the current updates.
+ARG SECURITY_UPDATES
 RUN apt-get update \
     && apt-get upgrade --yes --no-install-recommends \
     && rm -rf /var/lib/apt/lists/* \
