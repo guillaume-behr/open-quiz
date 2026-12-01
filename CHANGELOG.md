@@ -38,8 +38,8 @@ any update; since 1.0.0, `update.sh` backs up the database itself (before
   even on a quiz without it: the last answer no longer hands the paper in
   before they could come back to what they skipped. A quiz that does not
   allow going back never gains the review this way.
-- The teacher's live view and the results show how many questions each
-  student skipped and left unanswered; they are not counted as answered.
+- Skipped questions left unanswered are not counted as answered in the
+  teacher's live view and the results.
 - The student state gains `answered_question_numbers` and
   `skipped_question_numbers`, the teacher's participant `skipped_count`, and
   `POST /api/quizzes/student/sessions/{join_code}/skip` takes the

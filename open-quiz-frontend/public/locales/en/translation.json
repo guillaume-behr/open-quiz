@@ -581,8 +581,6 @@
     "student-next-question": "Next question",
     "teacher-student-progress_one": "Progress: {{count}} of {{total}} question",
     "teacher-student-progress_other": "Progress: {{count}} of {{total}} questions",
-    "teacher-student-skipped_one": "{{count}} skipped question",
-    "teacher-student-skipped_other": "{{count}} skipped questions",
     "finish-quiz": "Finish quiz",
     "quiz-duration": "Overall duration (minutes)",
     "quiz-duration-help": "The countdown begins when the teacher starts the quiz.",

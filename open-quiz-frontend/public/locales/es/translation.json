@@ -582,8 +582,6 @@
     "student-next-question": "Siguiente pregunta",
     "teacher-student-progress_one": "Progreso: {{count}} pregunta el {{total}}",
     "teacher-student-progress_other": "Progreso: {{count}} preguntas el {{total}}",
-    "teacher-student-skipped_one": "{{count}} pregunta saltada",
-    "teacher-student-skipped_other": "{{count}} preguntas saltadas",
     "finish-quiz": "Completa el cuestionario",
     "quiz-duration": "Duración total (minutos)",
     "quiz-duration-help": "La cuenta atrás comienza cuando el profesor inicia el cuestionario.",
