@@ -201,8 +201,11 @@ workers se règle avec `WEB_CONCURRENCY`, alimentée sous Docker Compose par
 - un examen peut partager le même tirage entre tous les élèves ou attribuer un
   tirage individuel à chacun ;
 - chaque proposition porte son propre nombre de points et le quiz décide si les
-  valeurs négatives sont appliquées ; sans points négatifs, sélectionner aussi
-  une proposition incorrecte annule les points de la question ;
+  valeurs négatives sont appliquées ; une proposition incorrecte sans valeur
+  négative retire sa part de la question : la part des propositions
+  incorrectes cochées est soustraite de la part des points corrects obtenus,
+  sans descendre sous zéro (4 justes et 2 fausses : 3 justes et 1 fausse
+  cochées donnent 3/4 − 1/2 = 1/4 des points ; tout cocher donne 0) ;
 - une banque d’entraînement utilisée par un examen actif devient indisponible
   pour la classe jusqu’à la fin ou l’annulation de cet examen ;
 - un examen peut proposer la relecture des réponses : l’élève voit le

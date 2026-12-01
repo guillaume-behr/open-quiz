@@ -47,28 +47,43 @@ def selected_choice_score(
 
     Picking an incorrect choice has to cost something, or ticking every box
     collects every positive point and scores full marks without reading the
-    question. Without negative points nothing can express that cost, so any
-    incorrect choice zeroes the question.
+    question. Without negative points nothing can express that cost, so each
+    incorrect choice selected takes away its share of the question: the share
+    of incorrect choices selected is subtracted from the share of the key
+    earned. With four correct and two incorrect choices, three correct and one
+    incorrect selected earn 3/4 - 1/2 = 1/4 of the question. Ticking every box
+    earns the whole key minus the whole question, so it never pays. The
+    question never goes below zero this way.
 
     Enabling negative points must not weaken that. A choice the teacher gave a
     negative value carries its own penalty and is charged as written; one still
     sitting at zero or above carries none — the editor defaults distractors to
-    zero — so it falls back to the same rule rather than being free.
+    zero — so it falls back to the same proportional rule rather than being
+    free. The share is taken among those unpriced distractors only, so ticking
+    every box still costs the whole question before the priced ones are
+    charged.
     """
     selected = [choice for choice in choices if choice.id in selected_ids]
-    if any(
-        not choice.is_correct and (not allow_negative_points or choice.points >= 0)
-        for choice in selected
-    ):
-        return 0.0
-    return round(
-        sum(
-            choice.points
-            for choice in selected
-            if allow_negative_points or choice.points >= 0
-        ),
-        2,
+
+    def is_priced(choice: QuestionChoice) -> bool:
+        return allow_negative_points and choice.points < 0
+
+    key_points = sum(
+        choice.points for choice in choices if choice.is_correct and choice.points > 0
     )
+    earned = sum(
+        choice.points for choice in selected if choice.is_correct and choice.points > 0
+    )
+    unpriced_distractors = [
+        choice for choice in choices if not choice.is_correct and not is_priced(choice)
+    ]
+    unpriced_selected = sum(
+        1 for choice in selected if not choice.is_correct and not is_priced(choice)
+    )
+    if unpriced_selected:
+        earned -= key_points * unpriced_selected / len(unpriced_distractors)
+    penalties = sum(choice.points for choice in selected if is_priced(choice))
+    return round(max(earned, 0.0) + penalties, 2)
 
 
 def decoded_answer_data(answer: QuizAnswer) -> dict[str, Any]:

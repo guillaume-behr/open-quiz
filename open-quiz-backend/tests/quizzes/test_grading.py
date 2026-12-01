@@ -198,13 +198,61 @@ def test_a_priced_distractor_alone_scores_below_zero_in_negative_mode() -> None:
     assert selected_choice_score(choices, {2}, allow_negative_points=False) == 0
 
 
-def test_a_positive_distractor_still_zeroes_the_question_in_negative_mode() -> None:
+def test_a_positive_distractor_still_costs_its_share_in_negative_mode() -> None:
+    # The only unpriced distractor takes the whole question; the priced one is
+    # then charged on top, as the quiz allows scores below zero.
     choices = [
         choice(1, correct=True, points=1),
         choice(2, correct=False, points=0.5),
         choice(3, correct=False, points=-0.25),
     ]
-    assert selected_choice_score(choices, {1, 2, 3}, allow_negative_points=True) == 0
+    assert (
+        selected_choice_score(choices, {1, 2, 3}, allow_negative_points=True) == -0.25
+    )
+    assert selected_choice_score(choices, {1, 2}, allow_negative_points=True) == 0
+
+
+@pytest.mark.parametrize("allow_negative_points", [False, True])
+def test_each_wrong_choice_takes_its_share_of_the_question(
+    allow_negative_points: bool,
+) -> None:
+    # Four correct and two incorrect choices worth one point each: three
+    # correct and one incorrect earn 3/4 - 1/2 = 1/4 of the four points.
+    choices = [
+        choice(1, correct=True, points=1),
+        choice(2, correct=True, points=1),
+        choice(3, correct=True, points=1),
+        choice(4, correct=True, points=1),
+        choice(5, correct=False, points=0),
+        choice(6, correct=False, points=0),
+    ]
+
+    def score(selection: set[int]) -> float:
+        return selected_choice_score(
+            choices, selection, allow_negative_points=allow_negative_points
+        )
+
+    assert score({1, 2, 3, 4}) == 4
+    assert score({1, 2, 3, 5}) == 1
+    assert score({1, 2, 3, 4, 5}) == 2
+    # The penalty never takes the question below zero, and ticking every box
+    # earns nothing.
+    assert score({1, 5}) == 0
+    assert score({5, 6}) == 0
+    assert score({1, 2, 3, 4, 5, 6}) == 0
+
+
+def test_the_share_of_the_key_follows_choice_points() -> None:
+    # The key is worth 3 points; the one distractor of two costs half of it.
+    choices = [
+        choice(1, correct=True, points=2),
+        choice(2, correct=True, points=1),
+        choice(3, correct=False, points=0),
+        choice(4, correct=False, points=0),
+    ]
+    assert selected_choice_score(choices, {1, 3}, allow_negative_points=False) == 0.5
+    assert selected_choice_score(choices, {1, 2, 3}, allow_negative_points=False) == 1.5
+    assert selected_choice_score(choices, {2, 3}, allow_negative_points=False) == 0
 
 
 def stored_answer(answer_data: str) -> SimpleNamespace:
