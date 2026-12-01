@@ -108,6 +108,16 @@ export const TrainingFeedbackSchema = v.object({
     requires_manual_review: v.optional(v.boolean(), false),
 })
 
+/** `StudentQuizSettings`: the rules of the quiz, before it starts. */
+export const StudentQuizSettingsSchema = v.object({
+    duration_seconds: v.number(),
+    // This participant's own questions, by difficulty.
+    easy_question_count: v.number(),
+    medium_question_count: v.number(),
+    hard_question_count: v.number(),
+    allow_negative_points: v.boolean(),
+})
+
 /** `StudentQuizStateResponse`: what a student sees of their quiz. */
 export const StudentQuizSessionSchema = v.object({
     quiz_title: v.string(),
@@ -135,6 +145,8 @@ export const StudentQuizSessionSchema = v.object({
     selected_choice_ids: v.optional(v.nullable(v.array(v.string())), null),
     written_answer: v.optional(v.nullable(v.string()), null),
     question: v.nullable(StudentQuizQuestionSchema),
+    // Sent while the session waits to start only.
+    quiz_settings: v.optional(v.nullable(StudentQuizSettingsSchema), null),
     training_feedback: v.optional(v.nullable(TrainingFeedbackSchema), null),
     potential_score: v.optional(v.nullable(v.number()), null),
     potential_maximum_score: v.optional(v.nullable(v.number()), null),

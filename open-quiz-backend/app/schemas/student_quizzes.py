@@ -60,6 +60,17 @@ class StudentAnswerSummary(BaseModel):
     submitted_answers: list[str]
 
 
+class StudentQuizSettings(BaseModel):
+    """The rules of the quiz, shown to a student waiting for it to start."""
+
+    duration_seconds: int
+    # This participant's own questions, by difficulty.
+    easy_question_count: int
+    medium_question_count: int
+    hard_question_count: int
+    allow_negative_points: bool
+
+
 class StudentQuizStateResponse(StudentQuizSessionResponse):
     question_number: int | None
     total_questions: int
@@ -78,6 +89,8 @@ class StudentQuizStateResponse(StudentQuizSessionResponse):
     selected_choice_ids: list[str] | None = None
     written_answer: str | None = None
     question: StudentQuizQuestionResponse | None
+    # Sent while the session waits to start only.
+    quiz_settings: StudentQuizSettings | None = None
     training_feedback: TrainingFeedback | None = None
     potential_score: float | None = None
     potential_maximum_score: float | None = None

@@ -134,6 +134,41 @@ def test_exam_questions_show_their_total_points(environment) -> None:
     assert all("points" not in choice for choice in question["choices"])
 
 
+def test_a_waiting_student_sees_the_quiz_settings(environment) -> None:
+    client = environment["client"]
+    add_question(client, environment, difficulty="medium")
+    quiz_environment = two_question_quiz(
+        client,
+        environment,
+        duration_seconds=600,
+        allow_negative_points=True,
+        easy_question_count=1,
+        medium_question_count=1,
+    )
+    launched, participant_headers = launch_and_join(client, quiz_environment)
+    url = f"/api/quizzes/student/sessions/{launched['join_code']}"
+
+    waiting = client.get(url, headers=participant_headers).json()
+    assert waiting["status"] == "waiting"
+    assert waiting["quiz_settings"] == {
+        "duration_seconds": 600,
+        "easy_question_count": 1,
+        "medium_question_count": 1,
+        "hard_question_count": 0,
+        "allow_negative_points": True,
+    }
+
+    # Once started, the questions speak for themselves.
+    assert (
+        client.post(
+            f"/api/quizzes/sessions/{launched['id']}/start",
+            headers=quiz_environment["teacher_headers"],
+        ).status_code
+        == 200
+    )
+    assert client.get(url, headers=participant_headers).json()["quiz_settings"] is None
+
+
 def test_joining_rejects_unknown_codes_classes_and_draws(environment) -> None:
     client = environment["client"]
     headers = environment["teacher_headers"]

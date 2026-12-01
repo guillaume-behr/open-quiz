@@ -7700,6 +7700,16 @@
               }
             ]
           },
+          "quiz_settings": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/StudentQuizSettings"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "training_feedback": {
             "anyOf": [
               {
@@ -7898,6 +7908,40 @@
         ],
         "title": "StudentQuizQuestionResponse"
       },
+      "StudentQuizSettings": {
+        "properties": {
+          "duration_seconds": {
+            "type": "integer",
+            "title": "Duration Seconds"
+          },
+          "easy_question_count": {
+            "type": "integer",
+            "title": "Easy Question Count"
+          },
+          "medium_question_count": {
+            "type": "integer",
+            "title": "Medium Question Count"
+          },
+          "hard_question_count": {
+            "type": "integer",
+            "title": "Hard Question Count"
+          },
+          "allow_negative_points": {
+            "type": "boolean",
+            "title": "Allow Negative Points"
+          }
+        },
+        "type": "object",
+        "required": [
+          "duration_seconds",
+          "easy_question_count",
+          "medium_question_count",
+          "hard_question_count",
+          "allow_negative_points"
+        ],
+        "title": "StudentQuizSettings",
+        "description": "The rules of the quiz, shown to a student waiting for it to start."
+      },
       "StudentQuizSkip": {
         "properties": {
           "question_id": {
@@ -8048,6 +8092,16 @@
             "anyOf": [
               {
                 "$ref": "#/components/schemas/StudentQuizQuestionResponse"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "quiz_settings": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/StudentQuizSettings"
               },
               {
                 "type": "null"

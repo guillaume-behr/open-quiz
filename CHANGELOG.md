@@ -52,6 +52,11 @@ any update; since 1.0.0, `update.sh` backs up the database itself (before
   handed in kept the whole class's exam open until its time ran out.
   `POST /api/quizzes/sessions/{session_id}/finish` answers
   `QUIZ_SESSION_NOT_FINISHABLE` for a session still waiting.
+- A student waiting for the start sees a summary of the quiz settings: the
+  number of questions by difficulty in their own draw, the duration, whether
+  they may go back to earlier questions, whether they review their answers
+  before handing in, and whether wrong answers can cost points. The student
+  state gains `quiz_settings`, sent while the session waits only.
 
 ### Changed
 

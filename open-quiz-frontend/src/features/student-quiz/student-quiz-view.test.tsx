@@ -123,4 +123,42 @@ describe("StudentQuizView", () => {
             screen.getByRole("button", { name: /back-to-answer-review/ })
         ).toBeInTheDocument()
     })
+
+    it("sums up the quiz settings while waiting for the start", () => {
+        render(
+            page("", {
+                status: "waiting",
+                allow_previous_questions: true,
+                allow_answer_review: false,
+                quiz_settings: {
+                    duration_seconds: 900,
+                    easy_question_count: 2,
+                    medium_question_count: 0,
+                    hard_question_count: 1,
+                    allow_negative_points: true,
+                },
+            })
+        )
+
+        const summary = screen.getByRole("region", {
+            name: "quiz-settings-summary-title",
+        })
+        expect(summary).toHaveTextContent("question-count")
+        expect(summary).toHaveTextContent("difficulty-easy")
+        expect(summary).toHaveTextContent("difficulty-hard")
+        expect(summary).not.toHaveTextContent("difficulty-medium")
+        expect(summary).toHaveTextContent("15")
+        expect(summary).toHaveTextContent("quiz-settings-allowed")
+        expect(summary).toHaveTextContent("quiz-settings-not-allowed")
+        expect(summary).toHaveTextContent("quiz-settings-negative-points-on")
+    })
+
+    it("shows no settings once the quiz has started", () => {
+        render(page(""))
+        expect(
+            screen.queryByRole("region", {
+                name: "quiz-settings-summary-title",
+            })
+        ).not.toBeInTheDocument()
+    })
 })

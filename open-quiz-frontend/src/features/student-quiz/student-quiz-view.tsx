@@ -7,6 +7,7 @@ import { type FormEvent, memo } from "react"
 import { useTranslation } from "react-i18next"
 import { cn } from "@/lib/utils"
 import { AnswerReview } from "./answer-review"
+import { QuizSettingsSummary } from "./quiz-settings-summary"
 import { StudentNameBadge } from "./fullscreen-prompt"
 import { StudentQuestionForm } from "./student-question-form"
 import {
@@ -211,11 +212,14 @@ function QuizStatus({
 
     if (session.status === "waiting") {
         return (
-            <div className="text-center">
-                <LoaderCircle className="mx-auto size-10 animate-spin text-primary motion-reduce:animate-none" />
-                <p className="mt-3 font-semibold">
-                    {t("student-waiting-for-start")}
-                </p>
+            <div className="flex flex-col gap-6">
+                <div className="text-center">
+                    <LoaderCircle className="mx-auto size-10 animate-spin text-primary motion-reduce:animate-none" />
+                    <p className="mt-3 font-semibold">
+                        {t("student-waiting-for-start")}
+                    </p>
+                </div>
+                <QuizSettingsSummary session={session} />
             </div>
         )
     }

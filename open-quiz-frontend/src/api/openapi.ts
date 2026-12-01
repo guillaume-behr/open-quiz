@@ -2549,6 +2549,7 @@ export interface components {
             /** Written Answer */
             written_answer?: string | null;
             question: components["schemas"]["StudentQuizQuestionResponse"] | null;
+            quiz_settings?: components["schemas"]["StudentQuizSettings"] | null;
             training_feedback?: components["schemas"]["TrainingFeedback"] | null;
             /** Potential Score */
             potential_score?: number | null;
@@ -2591,6 +2592,22 @@ export interface components {
             choices: components["schemas"]["StudentQuizChoiceResponse"][];
             /** Total Points */
             total_points?: number | null;
+        };
+        /**
+         * StudentQuizSettings
+         * @description The rules of the quiz, shown to a student waiting for it to start.
+         */
+        StudentQuizSettings: {
+            /** Duration Seconds */
+            duration_seconds: number;
+            /** Easy Question Count */
+            easy_question_count: number;
+            /** Medium Question Count */
+            medium_question_count: number;
+            /** Hard Question Count */
+            hard_question_count: number;
+            /** Allow Negative Points */
+            allow_negative_points: boolean;
         };
         /** StudentQuizSkip */
         StudentQuizSkip: {
@@ -2650,6 +2667,7 @@ export interface components {
             /** Written Answer */
             written_answer?: string | null;
             question: components["schemas"]["StudentQuizQuestionResponse"] | null;
+            quiz_settings?: components["schemas"]["StudentQuizSettings"] | null;
             training_feedback?: components["schemas"]["TrainingFeedback"] | null;
             /** Potential Score */
             potential_score?: number | null;

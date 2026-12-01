@@ -8,13 +8,13 @@ the final submission.
 from hashlib import sha256
 
 from fastapi import status
-from sqlalchemy import select
+from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from app.core.errors import ApiError, ErrorCode
 from app.domain.choice_tokens import ChoiceTokens
 from app.domain.class_names import format_class_name
-from app.enums import AnswerMode, QuizMode, SessionStatus
+from app.enums import AnswerMode, Difficulty, QuizMode, SessionStatus
 from app.models import (
     Question,
     QuestionCode,
@@ -30,6 +30,7 @@ from app.schemas.student_quizzes import (
     StudentQuizChoiceResponse,
     StudentQuizQuestionResponse,
     StudentQuizSessionResponse,
+    StudentQuizSettings,
     StudentQuizStateResponse,
 )
 from app.services.grading import (
@@ -209,6 +210,46 @@ def student_question_response(
     )
 
 
+def student_quiz_settings(
+    quiz_session: QuizSession,
+    quiz: Quiz,
+    question_ids: list[int],
+    session: Session,
+) -> StudentQuizSettings:
+    """The rules a waiting student is about to take the quiz under.
+
+    The questions are counted from this participant's own draw, by
+    difficulty, rather than from the quiz, which may have changed since the
+    launch.
+    """
+    counts: dict[str, int] = (
+        dict(
+            session.execute(
+                select(Question.difficulty, func.count(Question.id))
+                .where(Question.id.in_(question_ids))
+                .group_by(Question.difficulty)
+            ).all()
+        )
+        if question_ids
+        else {}
+    )
+    return StudentQuizSettings(
+        duration_seconds=(
+            quiz_session.duration_seconds
+            if quiz_session.duration_seconds is not None
+            else quiz.duration_seconds
+        ),
+        easy_question_count=counts.get(Difficulty.EASY, 0),
+        medium_question_count=counts.get(Difficulty.MEDIUM, 0),
+        hard_question_count=counts.get(Difficulty.HARD, 0),
+        allow_negative_points=bool(
+            quiz_session.allow_negative_points
+            if quiz_session.allow_negative_points is not None
+            else quiz.allow_negative_points
+        ),
+    )
+
+
 def student_state_response(
     quiz_session: QuizSession,
     quiz: Quiz,
@@ -319,6 +360,11 @@ def student_state_response(
             )
             if question_id is not None
             and quiz_session.status == SessionStatus.IN_PROGRESS
+            else None
+        ),
+        quiz_settings=(
+            student_quiz_settings(quiz_session, quiz, question_ids, session)
+            if quiz_session.status == SessionStatus.WAITING
             else None
         ),
     )
