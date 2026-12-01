@@ -7,7 +7,7 @@ import { SubmittedAnswer } from "@/components/shared/submitted-answer"
 describe("SubmittedAnswer", () => {
     afterEach(cleanup)
 
-    it("joins text answers with commas", () => {
+    it("lists text answers as bullets, one value per item", () => {
         render(
             <SubmittedAnswer
                 values={["a", "b"]}
@@ -15,7 +15,22 @@ describe("SubmittedAnswer", () => {
                 placeholder="none"
             />
         )
-        expect(screen.getByText("a, b")).toBeTruthy()
+        const items = screen.getAllByRole("listitem")
+        expect(items.map((item) => item.textContent)).toEqual(["a", "b"])
+        expect(screen.queryByText("a, b")).toBeNull()
+    })
+
+    it("leaves blank values out of the bullets", () => {
+        render(
+            <SubmittedAnswer
+                values={["a", " ", "b"]}
+                language={null}
+                placeholder="none"
+            />
+        )
+        expect(
+            screen.getAllByRole("listitem").map((item) => item.textContent)
+        ).toEqual(["a", "b"])
     })
 
     it("shows the placeholder when every value is blank", () => {

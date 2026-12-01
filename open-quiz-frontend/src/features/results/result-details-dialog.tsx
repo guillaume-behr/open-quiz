@@ -145,7 +145,9 @@ export function ResultDetailsDialog({
                     <div className="overflow-hidden rounded-xl border">
                         <div className="hidden grid-cols-[minmax(180px,1fr)_140px_180px_140px] items-center gap-4 border-b bg-muted/60 px-4 py-3 text-xs font-semibold text-muted-foreground md:grid">
                             <span>{t("student-name")}</span>
-                            <span>{t("result-progress")}</span>
+                            <span className="text-center">
+                                {t("result-progress")}
+                            </span>
                             <span className="text-end">
                                 {t("result-score-total")}
                             </span>
@@ -231,22 +233,23 @@ export function ResultDetailsDialog({
                                                     )}
                                             </div>
                                         </div>
-                                        <p className="text-sm">
+                                        <p className="text-sm md:text-center">
                                             <span className="md:hidden">
                                                 {t("result-progress")} :{" "}
                                             </span>
-                                            {participant.answered_count} /{" "}
-                                            {result.total_questions}
-                                            {participant.skipped_count > 0 && (
-                                                <span className="ms-2 inline-flex rounded-md bg-orange-200 px-2 py-0.5 text-xs font-medium text-orange-950 dark:bg-orange-400/30 dark:text-orange-100">
-                                                    {t(
-                                                        "teacher-student-skipped",
-                                                        {
-                                                            count: participant.skipped_count,
-                                                        }
-                                                    )}
-                                                </span>
-                                            )}
+                                            {/* As wide as the total, so every
+                                                row's slash lines up. */}
+                                            <span className="tabular-nums">
+                                                <span
+                                                    className="inline-block text-end"
+                                                    style={{
+                                                        minWidth: `${String(result.total_questions).length}ch`,
+                                                    }}
+                                                >
+                                                    {participant.answered_count}
+                                                </span>{" "}
+                                                / {result.total_questions}
+                                            </span>
                                         </p>
                                         <div
                                             data-participant-score

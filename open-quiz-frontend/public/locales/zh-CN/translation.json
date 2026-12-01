@@ -581,8 +581,6 @@
     "student-next-question": "下一题",
     "teacher-student-progress_one": "进展：关于 {{total}} 的 {{count}} 问题",
     "teacher-student-progress_other": "进度：有关 {{total}} 的 {{count}} 个问题",
-    "teacher-student-skipped_one": "已跳过 {{count}} 题",
-    "teacher-student-skipped_other": "已跳过 {{count}} 题",
     "finish-quiz": "完成测验",
     "quiz-duration": "总持续时间（分钟）",
     "quiz-duration-help": "老师开始测验时，倒计时开始。",

@@ -582,8 +582,6 @@
     "student-next-question": "Próxima pergunta",
     "teacher-student-progress_one": "Progresso: {{count}} pergunta sobre {{total}}",
     "teacher-student-progress_other": "Progresso: {{count}} perguntas sobre {{total}}",
-    "teacher-student-skipped_one": "{{count}} pergunta pulada",
-    "teacher-student-skipped_other": "{{count}} perguntas puladas",
     "finish-quiz": "Complete o teste",
     "quiz-duration": "Duração total (minutos)",
     "quiz-duration-help": "A contagem regressiva começa quando o professor inicia o teste.",
