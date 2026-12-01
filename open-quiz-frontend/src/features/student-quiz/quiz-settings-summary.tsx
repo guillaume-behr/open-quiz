@@ -38,16 +38,11 @@ export function QuizSettingsSummary({
 
     return (
         <section
-            aria-labelledby="quiz-settings-summary-title"
+            // No visible heading: the title above says what the card is about.
+            aria-label={t("quiz-settings-summary-title")}
             className="mx-auto w-full max-w-xl rounded-xl border bg-card p-4 sm:p-5"
         >
-            <h2
-                id="quiz-settings-summary-title"
-                className="text-sm font-semibold tracking-wide text-muted-foreground uppercase"
-            >
-                {t("quiz-settings-summary-title")}
-            </h2>
-            <dl className="mt-3 divide-y">
+            <dl className="divide-y">
                 <SettingRow
                     icon={ListOrdered}
                     label={t("quiz-settings-questions")}
