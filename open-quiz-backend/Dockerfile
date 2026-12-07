@@ -1,6 +1,6 @@
 # Base images are pinned by version and digest so a rebuild is reproducible;
 # Dependabot proposes the updates (.github/dependabot.yml).
-FROM ghcr.io/astral-sh/uv:0.13.10@sha256:a3ea1357342c1a4bf9a0c53a3deb1b55379aefa037338d8113d5771efa01774f AS uv
+FROM ghcr.io/astral-sh/uv:0.13.13@sha256:b22461f453ec935bce4a4c3f81f6a0b108868936a28d19ba268187a561bb27af AS uv
 
 # The dependencies are installed in a build stage: uv, a package manager, has
 # no place in the image that runs in production.
