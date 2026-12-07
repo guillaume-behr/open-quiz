@@ -6,7 +6,7 @@ description: >-
 runs:
   using: composite
   steps:
-    - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v6.3.0
+    - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v6.3.0
       with:
         node-version: 24
     # Node 24's Corepack installs the pnpm version package.json pins.
@@ -14,7 +14,7 @@ runs:
       working-directory: open-quiz-frontend
       run: corepack enable && corepack install
     # Again, now that pnpm exists, to restore and save its store.
-    - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v6.3.0
+    - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v6.3.0
       with:
         node-version: 24
         cache: pnpm
