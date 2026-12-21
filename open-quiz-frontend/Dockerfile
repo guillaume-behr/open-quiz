@@ -1,7 +1,7 @@
 # Base images are pinned by version and digest so a rebuild is reproducible;
 # Dependabot proposes the updates (.github/dependabot.yml). Node follows the
 # major version CI builds with.
-FROM node:24.22.3-trixie@sha256:770709aad57b8fdddbad76e76ce88139b9f8411eff7339bb0d923558498550b4 AS build
+FROM node:24.23.0-trixie@sha256:7d914ef53d195fe50cf52f47cf5c3db456b81979a83ebee005f89c88ec2a63e6 AS build
 
 WORKDIR /app
 
